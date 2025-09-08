@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Fleet - Manhettans Legacy | Premier Transport & Logistics Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b35;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #ff6b35;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLW9wYWNpdHk9IjAuMiI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMjgiLz48L2c+PC9zdmc+');
+            opacity: 0.3;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .fleet-intro {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .fleet-intro .container {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .fleet-intro h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+            position: relative;
+        }
+
+        .fleet-intro h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .fleet-intro p {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .fleet-categories {
+            padding: 50px 0 100px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .category-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+            position: relative;
+        }
+
+        .category-header h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .category-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .vehicle-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .vehicle-image {
+            height: 250px;
+            overflow: hidden;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        .vehicle-content {
+            padding: 2rem;
+        }
+
+        .vehicle-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .vehicle-content p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .vehicle-specs {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .vehicle-specs li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #666;
+            position: relative;
+            padding-left: 1.8rem;
+        }
+
+        .vehicle-specs li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        .vehicle-specs li:last-child {
+            border-bottom: none;
+        }
+.vehicle-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;   
+    border-radius: 15px 15px 0 0; 
+}
+
+
+        .safety-features {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .safety-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .safety-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+            position: relative;
+        }
+
+        .safety-header h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .safety-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .safety-item {
+            background: #f9f9f9;
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .safety-item:hover {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .safety-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .safety-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .safety-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .maintenance {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .maintenance .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .maintenance-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .maintenance-content h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            bottom: -10px;
+            left: 0;
+        }
+
+        .maintenance-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .maintenance-features {
+            list-style: none;
+        }
+
+        .maintenance-features li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .maintenance-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .maintenance-features li:last-child {
+            border-bottom: none;
+        }
+
+        .maintenance-image {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #ff6b35;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        @media (max-width: 992px) {
+            .maintenance .container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .fleet-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .safety-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Manhettans Legacy</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="fleet.html" class="active">Fleet</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Modern Fleet</h1>
+            <p>Discover our well-maintained, fully compliant vehicles designed for safety, reliability, and efficiency in all your transport needs.</p>
+        </div>
+    </section>
+
+    <section class="fleet-intro">
+        <div class="container">
+            <h2>Premium Vehicles for Superior Service</h2>
+            <p>At Manhettans Legacy, we maintain a diverse fleet of vehicles specifically chosen for their durability, reliability, and suitability for the demanding conditions of mining transport in the Northern Cape.</p>
+            <p>All our vehicles are equipped with advanced safety features, tracking systems, and maintained to the highest standards to ensure we deliver exceptional service to our clients.</p>
+        </div>
+    </section>
+
+    <section class="fleet-categories">
+        <div class="container">
+            <div class="category-header">
+                <h2>Heavy-Duty Mining Trucks</h2>
+                <p>Our specialized trucks designed for transporting mining commodities like manganese, iron ore, and other materials</p>
+            </div>
+            
+            <div class="fleet-grid">
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="assets/MAN TGS 26-440 Truck_.jpg">
+                    </div>
+                    <div class="vehicle-content">
+                        <h3>MAN TGS 26-440 Side Tipper</h3>
+                        <p>Our preferred heavy-duty truck for mining transport, known for its durability and reliability in harsh conditions.</p>
+                        <ul class="vehicle-specs">
+                            <li>Capacity: 34 Tons (Horse + Side Tipper)</li>
+                            <li>Engine: 440 HP</li>
+                            <li>Ideal for: Manganese, Iron Ore, Sand</li>
+                            <li>Safety: GPS Tracking & Speed Monitoring</li>
+                            <li>Compliance: Fully permitted for mining transport</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="assets/Side Tipper Trailer.jpg">
+                    </div>
+                    <div class="vehicle-content">
+                        <h3>SA Truck Bodies Trailers</h3>
+                        <p>Our preferred supplier of high-quality side tipper trailers designed for mining applications.</p>
+                        <ul class="vehicle-specs">
+                            <li>Type: Side Tipper Trailers</li>
+                            <li>Construction: Heavy-duty steel</li>
+                            <li>Capacity: 34 Tons combined</li>
+                            <li>Features: Efficient loading/unloading</li>
+                            <li>Durability: Built for rough terrain</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="fleet-categories">
+        <div class="container">
+            <div class="category-header">
+                <h2>Passenger Transport Vehicles</h2>
+                <p>Our fleet of comfortable, safe vehicles for employee transportation</p>
+            </div>
+            
+            <div class="fleet-grid">
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="assets/Mercedes Benz 22-seater.jpg">
+                    </div>
+                    <div class="vehicle-content">
+                        <h3>Mercedes Benz 22-Seater</h3>
+                        <p>Spacious and comfortable buses for transporting mining employees to and from sites.</p>
+                        <ul class="vehicle-specs">
+                            <li>Capacity: 22 passengers</li>
+                            <li>Features: Comfortable seating, air conditioning</li>
+                            <li>Safety: Seat belts, regular maintenance</li>
+                            <li>Compliance: Fully permitted for passenger transport</li>
+                            <li>Reliability: Proven performance in mining areas</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="assets/quantum.png">
+                    </div>
+                    <div class="vehicle-content">
+                        <h3>Toyota Quantum 13-15 Seater</h3>
+                        <p>Versatile and reliable vehicles for smaller groups or specialized transport needs.</p>
+                        <ul class="vehicle-specs">
+                            <li>Capacity: 13-15 passengers</li>
+                            <li>Maneuverability: Ideal for various terrains</li>
+                            <li>Fuel Efficiency: Economical operation</li>
+                            <li>Availability: Multiple units in fleet</li>
+                            <li>Comfort: Designed for passenger comfort</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="safety-features">
+        <div class="container">
+            <div class="safety-header">
+                <h2>Safety & Monitoring Systems</h2>
+                <p>Our commitment to safety is embedded in every vehicle in our fleet</p>
+            </div>
+            
+            <div class="safety-grid">
+                <div class="safety-item">
+                    <div class="safety-icon">📡</div>
+                    <h3>GPS Tracking</h3>
+                    <p>All vehicles equipped with advanced tracking systems for real-time monitoring and route optimization.</p>
+                </div>
+                
+                <div class="safety-item">
+                    <div class="safety-icon">🚦</div>
+                    <h3>Speed Monitoring</h3>
+                    <p>Strict enforcement of speed limits (80-100km/h maximum) with automated alerts for violations.</p>
+                </div>
+                
+                <div class="safety-item">
+                    <div class="safety-icon">👨‍✈️</div>
+                    <h3>Driver Behavior Monitoring</h3>
+                    <p>Continuous monitoring of driver performance to ensure safe driving practices at all times.</p>
+                </div>
+                
+                <div class="safety-item">
+                    <div class="safety-icon">🛡️</div>
+                    <h3>Comprehensive Insurance</h3>
+                    <p>All vehicles covered by comprehensive insurance including Goods In Transit (GIT) coverage.</p>
+                </div>
+                
+                <div class="safety-item">
+                    <div class="safety-icon">🔧</div>
+                    <h3>Regular Maintenance</h3>
+                    <p>Strict maintenance schedules to ensure all vehicles are in optimal condition at all times.</p>
+                </div>
+                
+                <div class="safety-item">
+                    <div class="safety-icon">📋</div>
+                    <h3>Compliance Certified</h3>
+                    <p>All vehicles fully compliant with National Department of Transport regulations and requirements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="maintenance">
+        <div class="container">
+            <div class="maintenance-content">
+                <h2>Fleet Maintenance & Compliance</h2>
+                <p>At Manhettans Legacy, we understand that vehicle reliability is crucial to your operations. That's why we maintain rigorous maintenance schedules and compliance protocols.</p>
+                <p>Our commitment to excellence ensures that every vehicle in our fleet meets the highest standards of safety, reliability, and regulatory compliance.</p>
+                
+                <ul class="maintenance-features">
+                    <li>Regular scheduled maintenance and servicing</li>
+                    <li>Pre-trip and post-trip inspection protocols</li>
+                    <li>Compliance with all National Department of Transport regulations</li>
+                    <li>Fully licensed and permitted for all operations</li>
+                    <li>24/7 support and maintenance team</li>
+                    <li>Documented maintenance history for all vehicles</li>
+                </ul>
+            </div>
+            
+            <div class="maintenance-image">
+                [Image: Vehicle maintenance or compliance certification]
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Need Reliable Transport Solutions?</h2>
+            <p>Discuss your specific requirements with our team and discover how our modern fleet can serve your transportation needs with safety and efficiency.</p>
+            <a href="contact.html" class="cta-button">Request a Quote</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Manhettans Legacy Pty Ltd. All rights reserved. | Fully Licensed & Compliant Transport Solutions</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(0, 0, 0, 0.95)';
+            } else {
+                header.style.background = 'rgba(0, 0, 0, 0.9)';
+            }
+        });
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.vehicle-card, .safety-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Manhettans Legacy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b35;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #ff6b35;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,128L48,117.3C96,107,192,85,288,112C384,139,480,213,576,218.7C672,224,768,160,864,138.7C960,117,1056,139,1152,149.3C1248,160,1344,160,1392,160L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 0.5rem;
+        }
+
+        .breadcrumb li {
+            display: flex;
+            align-items: center;
+        }
+
+        .breadcrumb a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: #ff6b35;
+        }
+
+        .breadcrumb li:not(:last-child)::after {
+            content: '/';
+            margin-left: 0.5rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .service-category {
+            margin-bottom: 80px;
+        }
+
+        .service-category-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .service-category-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border-color: #ff6b35;
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotateY(360deg);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            color: #666;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        .service-cta {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .service-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Current Contracts Section */
+        .contracts-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .contracts-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 3rem;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contracts-table th,
+        .contracts-table td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .contracts-table th {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 600;
+        }
+
+        .contracts-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .contracts-table tr:hover {
+            background-color: rgba(102, 126, 234, 0.05);
+        }
+
+        /* Compliance Section */
+        .compliance-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .compliance-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .compliance-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .compliance-icon {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+
+        .compliance-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .compliance-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .cta-button.outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .cta-button.outline:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .services-grid,
+            .compliance-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contracts-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Manhettans Legacy</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="fleet.html">Fleet</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1>Our Services</h1>
+                <ul class="breadcrumb">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <h2 class="section-title">Comprehensive Transport Solutions</h2>
+            
+            <div class="service-category">
+                <h3 class="service-category-title">Mining Transport Services</h3>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🚛</div>
+                        <h3>Mining Metals Transportation</h3>
+                        <p>Specialized transportation of mining metals including manganese, iron ore, and other commodities using our fleet of 34-ton side tipper trucks.</p>
+                        <ul class="service-features">
+                            <li>Specialized side tipper trucks</li>
+                            <li>Manganese and iron ore transport</li>
+                            <li>Route optimization for efficiency</li>
+                            <li>Secure and reliable delivery</li>
+                        </ul>
+                        <a href="#contact" class="service-cta">Request Service</a>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">📦</div>
+                        <h3>Mining Commodities Supply</h3>
+                        <p>Complete supply chain solutions for mining operations including cleaning materials, steel equipment, office supplies, and electronic devices.</p>
+                        <ul class="service-features">
+                            <li>Cleaning materials supply</li>
+                            <li>Steel equipment transport</li>
+                            <li>Office supplies delivery</li>
+                            <li>Electronic devices transport</li>
+                        </ul>
+                        <a href="#contact" class="service-cta">Request Service</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-category">
+                <h3 class="service-category-title">Passenger Transport Services</h3>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🚌</div>
+                        <h3>Employee Transportation</h3>
+                        <p>Safe and reliable passenger transport services for mining employees with our fleet of 10, 15, and 22-seater vehicles operating 24/7.</p>
+                        <ul class="service-features">
+                            <li>Mine employee transport</li>
+                            <li>24/7 availability</li>
+                            <li>Regular scheduled services</li>
+                            <li>Emergency transport solutions</li>
+                        </ul>
+                        <a href="#contact" class="service-cta">Request Service</a>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">👥</div>
+                        <h3>Commercial & Leisure Transport</h3>
+                        <p>Comprehensive transport solutions for commercial purposes and leisure trips throughout the Northern Cape Province.</p>
+                        <ul class="service-features">
+                            <li>Corporate transport services</li>
+                            <li>Group travel arrangements</li>
+                            <li>Event transportation</li>
+                            <li>Customized travel solutions</li>
+                        </ul>
+                        <a href="#contact" class="service-cta">Request Service</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-category">
+                <h3 class="service-category-title">Specialized Services</h3>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">⏰</div>
+                        <h3>24/7 Emergency Services</h3>
+                        <p>Round-the-clock emergency transport solutions for mining operations and other urgent requirements.</p>
+                        <ul class="service-features">
+                            <li>24/7 on-call availability</li>
+                            <li>Rapid response teams</li>
+                            <li>Emergency logistics solutions</li>
+                            <li>Priority scheduling</li>
+                        </ul>
+                        <a href="#contact" class="service-cta">Request Service</a>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">📋</div>
+                        <h3>Contract & Ad-Hoc Services</h3>
+                        <p>Flexible service options including long-term contracts and one-time ad-hoc transport solutions.</p>
+                        <ul class="service-features">
+                            <li>Long-term contractual agreements</li>
+                            <li>Short-term project support</li>
+                            <li>One-time transport solutions</li>
+                            <li>Customized service packages</li>
+                        </ul>
+                        <a href="#contact" class="service-cta">Request Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contracts-section">
+        <div class="container">
+            <h2 class="section-title">Current Contracts</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #666;">We proudly serve these esteemed clients with our transport solutions</p>
+            
+            <table class="contracts-table">
+                <thead>
+                    <tr>
+                        <th>Company Name</th>
+                        <th>Services Offered</th>
+                        <th>Contract Term</th>
+                        <th>Expiry Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Itireleng Fire Management SA - Khumani project</td>
+                        <td>Transportation of employees</td>
+                        <td>3 years</td>
+                        <td>2026</td>
+                    </tr>
+                    <tr>
+                        <td>Itireleng Fire Management SA - Khumani project</td>
+                        <td>Transportation of employees</td>
+                        <td>3 years</td>
+                        <td>2026</td>
+                    </tr>
+                    <tr>
+                        <td>Itireleng Fire Management SA - projects</td>
+                        <td>Transportation of employees</td>
+                        <td>Ongoing contract</td>
+                        <td>Ongoing</td>
+                    </tr>
+                    <tr>
+                        <td>4Arrows Engineering</td>
+                        <td>Transportation of employees</td>
+                        <td>3 years</td>
+                        <td>2024</td>
+                    </tr>
+                    <tr>
+                        <td>JTG Trucking</td>
+                        <td>Transportation of mining commodities</td>
+                        <td>Open ended</td>
+                        <td>Open ended</td>
+                    </tr>
+                    <tr>
+                        <td>Diraro Group</td>
+                        <td>Transportation of mining commodities</td>
+                        <td>Open ended</td>
+                        <td>Open ended</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="compliance-section">
+        <div class="container">
+            <h2 class="section-title">Compliance & Certifications</h2>
+            
+            <div class="compliance-grid">
+                <div class="compliance-item">
+                    <div class="compliance-icon">📄</div>
+                    <h3>Company Registration</h3>
+                    <p>Registered with CIPRO under Company's Act 71 of 2008 as a compliant business entity.</p>
+                </div>
+                
+                <div class="compliance-item">
+                    <div class="compliance-icon">💰</div>
+                    <h3>Tax Compliance</h3>
+                    <p>Registered with SARS with 'good standing' status, compliant with PAYE and VAT regulations.</p>
+                </div>
+                
+                <div class="compliance-item">
+                    <div class="compliance-icon">⚖️</div>
+                    <h3>Operating Permits</h3>
+                    <p>Fully authorized by National Department of Transport under National Land and Transport Act no 5 of 2009.</p>
+                </div>
+                
+                <div class="compliance-item">
+                    <div class="compliance-icon">🛡️</div>
+                    <h3>Insurance Coverage</h3>
+                    <p>Comprehensive short-term insurance including Goods In Transit (GIT) coverage for client protection.</p>
+                </div>
+                
+                <div class="compliance-item">
+                    <div class="compliance-icon">👷</div>
+                    <h3>Labor Compliance</h3>
+                    <p>Registered with Department of Labour for Compensation of Injury on Duty for all employees.</p>
+                </div>
+                
+                <div class="compliance-item">
+                    <div class="compliance-icon">📱</div>
+                    <h3>Safety Technology</h3>
+                    <p>All vehicles equipped with tracking systems to monitor driver behavior and enhance safety.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Partner With Us?</h2>
+                <p>Get in touch with our team to discuss your transport needs and request a free, no-obligation quote for our services.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="cta-button">Request a Quote</a>
+                    <a href="contact.html" class="cta-button outline">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Manhettans Legacy Pty Ltd. All rights reserved. | Fully Licensed & Compliant Transport Solutions</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Header background change on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(0, 0, 0, 0.95)';
+            } else {
+                header.style.background = 'rgba(0, 0, 0, 0.9)';
+            }
+        });
+
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe service cards and compliance items
+        document.querySelectorAll('.service-card, .compliance-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
